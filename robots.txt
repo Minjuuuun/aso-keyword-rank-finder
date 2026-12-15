@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://minjuuuun.github.io/aso-keyword-rank-finder/sitemap.xml
