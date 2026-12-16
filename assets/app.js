@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id), tabs=document.querySelectorAll('[data-mode]');
 const actor=new URL(planner.actorUrl);
 actor.searchParams.set('fpr',planner.affiliateRef);
-el('actor').href=actor.href;
+if(el('actor'))el('actor').href=actor.href;
 let mode='json';
 const ids={ios:'',android:''};
 function update(){
