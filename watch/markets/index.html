@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
+<title>App keyword rank tracker setup | Launch Watch</title><meta name="description" content="Preview each keyword and country pair for App Store and Google Play research. No search volume estimates."><link rel="canonical" href="https://minjuuuun.github.io/aso-keyword-rank-finder/watch/markets/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "App keyword rank tracker setup", "url": "https://minjuuuun.github.io/aso-keyword-rank-finder/watch/markets/", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Preview each keyword and country pair for App Store and Google Play research. No search volume estimates."}</script><style>*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#162f32;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+main{max-width:1090px;margin:auto;padding:24px}header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bccbc4;padding-bottom:16px}b,small{font: bold 12px monospace;letter-spacing:.08em}a{color:#08665c;text-underline-offset:4px}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.045em;line-height:1.08;margin:32px 0 14px}h2{font-size:20px;margin:0 0 12px}p{max-width:72ch;margin:10px 0 16px}article,section{border-radius:16px;padding:24px;background:white;border:1px solid #d6deda;min-width:0}section{background:#e0f2eb}aside{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}textarea,input[type=text],pre{width:100%;padding:12px;border:1px solid #93aaa4;border-radius:8px;font:16px/1.45 monospace;color:inherit;background:#fff;resize:vertical;display:block;margin:8px 0 14px}pre{white-space:pre-wrap;max-height:155px;overflow:auto;font-size:14px}pre:empty{display:none}button,.cta{background:#085f54;color:white;display:inline-block;text-decoration:none;font:bold 15px system-ui;cursor:pointer;border:none;padding:12px 16px;border-radius:8px}button+button{background:#e6eee9;color:#143e38}label,summary{font-weight:600;cursor:pointer}footer,details{border-top:1px solid #bccbc4;padding-top:18px;margin-top:18px}footer,p.note{font-size:14px;color:#38504d}#status{font-weight:600}nav a[aria-current]{color:#273b38;text-decoration:none;font-weight:700}@media(max-width:740px){aside{grid-template-columns:minmax(0,1fr)}main{padding:16px}section,article{padding:16px}nav{font-size:14px}}
+</style></head>
+<body data-mode="markets"><main><header><b>LAUNCH WATCH / 03</b><nav><a href="../../../extension-store-radar/watch/chrome/">Chrome</a><a href="../../../extension-store-radar/watch/shopify/">Shopify</a><a href="../../../aso-keyword-rank-finder/watch/markets/" aria-current="page">App markets</a><a href="../../../tech-stack-inspector/watch/launch-sites/">Websites</a></nav></header>
+<h1>App keyword rank tracker setup</h1><p>Preview each keyword and country pair for App Store and Google Play research. No search volume estimates.</p>
+<aside><article><h2>1. Choose targets</h2><label for="source">Search keywords</label>
+<textarea id="source" maxlength="4000" rows="4" placeholder="One per line or separated by commas" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions"><button id="sample">Try example</button><button id="clear">Clear</button></div><br><label for="market">Country codes</label><input id="market" type="text" placeholder="us, kr" maxlength="180"><p class="note">Supported codes · us, kr, jp, de, gb, fr, br, in, ca, au, es, mx, it, nl, at, ch, nz, sg, ie, za, pt, ar, cl, co, pe, be, ph, tw, hk, id</p>
+<p class="note">Inputs stay in this tab. Use public data only. No monitoring starts here.</p></article>
+<section><h2>2. Review the input</h2><p id="status" role="status"></p><p>The first run records the top results as a baseline. Later runs return only rank changes, new entries and dropouts. Pairs are not billing units.</p>
+<div id="result" hidden><pre id="preview"></pre><label for="json">Apify input</label><textarea id="json" readonly rows="6"></textarea>
+<div class="actions"><button id="copy">Copy JSON</button><a class="cta" rel="sponsored noopener noreferrer" target="_blank" href="https://apify.com/kdata-works/app-keyword-rank-tracker?fpr=g2i118">Open in Apify ↗</a></div>
+<p class="note">Paste into the JSON input on Apify. Review pricing and refund terms before running or scheduling. Fees may apply. We may earn a commission through this link.<br>Built by KData Works</p></div></section></aside>
+<footer><nav><a href="../../">Browse directory</a><a href="../../keyword/habit-tracker/">Habit Tracker</a> <a href="../../keyword/budget-planner/">Budget Planner</a> </nav></footer></main>
+<script>const catalog={}, markets=["us", "kr", "jp", "de", "gb", "fr", "br", "in", "ca", "au", "es", "mx", "it", "nl", "at", "ch", "nz", "sg", "ie", "za", "pt", "ar", "cl", "co", "pe", "be", "ph", "tw", "hk", "id"], example="habit tracker\nbudget planner";
+const el=id=>document.getElementById(id), mode=document.body.dataset.mode
+const source=el('source'), option=el('option'), market=el('market')
+const rows=s=>s.split(/[,\n]/).map(x=>x.trim()).filter(Boolean)
+const reserved=new Set('categories partners partner stories collections search reviews extensions built-in-features internal services login api sitemap browse apps app-groups featured compare assets'.split(' '))
+function shopHandle(s){
+ if(/^[a-z0-9][a-z0-9-]{0,99}$/.test(s)&&!reserved.has(s))return s
+}
+function normalize(s){
+ if(mode==='markets')return s.toLowerCase().replace(/\s+/g,' ')
+ s=s.toLowerCase()
+ if(mode==='chrome'&&/^[a-p]{32}$/.test(s))return s
+ if(mode==='shopify'&&shopHandle(s))return s
+ if(/[\s\\]/.test(s))return
+ try{
+  const u=new URL(s.includes('://')?s:'https://'+s), h=u.hostname.replace(/\.$/,'')
+  if(u.username||u.password||u.port)return
+  if(mode==='chrome'&&u.protocol==='chrome-extension:'&&/^[a-p]{32}$/.test(h))return h
+  if(!/^https?:$/.test(u.protocol))return
+  if(mode==='chrome'){
+   const path=h==='chromewebstore.google.com'?u.pathname:h==='chrome.google.com'&&u.pathname.startsWith('/webstore/')?u.pathname.slice(9):''
+   return (path.match(/^\/detail\/(?:[^/]+\/)?([a-p]{32})(?:\/reviews)?\/?$/)||[])[1]
+  }
+  if(mode==='shopify'){
+   if(h!=='apps.shopify.com'&&h!=='www.apps.shopify.com')return
+   const match=u.pathname.match(/^\/([^/]+)(?:\/reviews)?\/?$/)
+   return match&&shopHandle(match[1])
+  }
+  if(h.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/.test(h)&&!/(^|\.)(local|internal|localhost|invalid|test)$/.test(h))return h
+ }catch{}
+}
+function update(){
+ const list=rows(source.value), valid=list.map(normalize).filter(Boolean), unique=[...new Set(valid)]
+ const codes=market?rows(market.value.toLowerCase()):[], countries=[...new Set(codes.filter(c=>markets.includes(c)))]
+ const bad=list.length-valid.length+codes.filter(c=>!countries.includes(c)).length
+ const count=unique.length*(market?countries.length:1)
+ const dup=valid.length-unique.length+codes.filter(c=>countries.includes(c)).length-countries.length
+ const qty=(n,label)=>n+' '+label+(n===1?'':'s')
+ el('status').textContent=qty(count,market?'pair':'target')+' · '+qty(dup,'duplicate')+' · '+bad+' invalid'+(bad?' (excluded)':'')
+ el('result').hidden=!count
+ el('copy').textContent='Copy JSON'
+ el('preview').textContent=''
+ el('json').value=''
+ if(!count)return
+ let data
+ if(market){
+  data={keywords:unique,countries,onlyChanges:true}
+  el('preview').textContent=unique.flatMap(k=>countries.map(c=>k+' · '+c.toUpperCase())).join('\n')
+ }else if(mode==='chrome'||mode==='shopify'){
+  data=mode==='chrome'?{extensions:unique,onlyChanges:true}:{apps:unique,onlyNew:true,unansweredOnly:option.checked}
+  el('preview').textContent=unique.map(k=>k+' — '+(catalog[k]||'Not in sample list')).join('\n')
+ }else data={sites:unique,onlyChanges:option.checked}
+ el('json').value=JSON.stringify(data,null,2)
+}
+el('sample').onclick=()=>{source.value=example;if(market)market.value='us, kr';update()}
+el('clear').onclick=()=>{source.value='';if(market)market.value='';update();source.focus()}
+document.addEventListener('input',update)
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('json').value);el('copy').textContent='Copied'}
+ catch{el('json').select();el('copy').textContent='Selected · copy manually'}
+}
+update()
+</script></body></html>
